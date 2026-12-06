@@ -30,10 +30,11 @@ if simbolos:
     letras = letras + "!@#$%&*?"
 
 if st.button("Generar contraseña", disabled=not (8 <= longitud <= 64)):
-    contrasena = ""
+    st.session_state["contrasena"] = ""
 
     for i in range(longitud):
-        contrasena = contrasena + secrets.choice(letras)
+        st.session_state["contrasena"] += secrets.choice(letras)
 
+if "contrasena" in st.session_state:
     st.success("¡Contraseña generada!")
-    st.code(contrasena)
+    st.code(st.session_state["contrasena"])
