@@ -6,7 +6,13 @@ st.set_page_config(page_title="Password Generator", page_icon="🔐")
 st.title("🔐 Password Generator")
 st.write("Creá tu propia contraseña segura.")
 
-longitud = st.slider("Cantidad de caracteres", 8, 64, 16)
+longitud = st.number_input("Cantidad de caracteres", value=16, step=1)
+
+if longitud < 8:
+    st.error("El mínimo es de 8 caracteres.")
+
+elif longitud > 64:
+    st.error("El máximo es de 64 caracteres.")
 
 mayusculas = st.checkbox("Incluir mayúsculas", value=True)
 numeros = st.checkbox("Incluir números", value=True)
@@ -23,7 +29,7 @@ if numeros:
 if simbolos:
     letras = letras + "!@#$%&*?"
 
-if st.button("Generar contraseña"):
+if st.button("Generar contraseña", disabled=not (8 <= longitud <= 64)):
     contrasena = ""
 
     for i in range(longitud):
